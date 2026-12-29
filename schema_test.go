@@ -307,6 +307,23 @@ func TestApplyDefaults_ObjectPropertyDefault(t *testing.T) {
 	assert.Equal(t, map[string]any{"val": 1}, data)
 }
 
+func TestApplyDefaults_NullDefault(t *testing.T) {
+	nullable := map[string]any{"type": []any{"string", "null"}, "default": nil}
+	schema := map[string]any{
+		"type": "object",
+		"properties": map[string]any{
+			"host":    nullable,
+			"missing": nullable,
+			"set":     nullable,
+		},
+	}
+	data := map[string]any{"host": nil, "set": "example.org"}
+
+	err := applyDefaults(&data, schema)
+	assert.Nil(t, err)
+	assert.Equal(t, map[string]any{"host": nil, "set": "example.org"}, data)
+}
+
 func TestApplyDefaults_ObjectPropertyNilMap(t *testing.T) {
 	var data map[string]any
 
