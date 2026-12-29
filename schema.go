@@ -246,7 +246,7 @@ func applyDefaultsRecursive(ctx context, rootSchema, pData, schema any) error {
 		return &contextError{context: ctx, msg: "Schema section does not have a valid 'type' attribute"}
 	}
 
-	if value, ok := schemaNode["default"]; ok && data == nil {
+	if value := schemaNode["default"]; value != nil && data == nil {
 		defaultVal := reflect.ValueOf(value)
 		dataVal.Set(defaultVal)
 		data = dataVal.Interface()
